@@ -1,0 +1,64 @@
+/* Entry CSS Rena’s Bakery. Pixel styling is refined by bakery-refined.css;
+   the storefront illustration on the home page keeps the pixel art theme. */
+
+@import "./pixel-base.css";
+@import "./pixel-components.css";
+@import "./pixel-layout.css";
+@import "./pixel-pages.css";
+@import "./bakery-refined.css";
+
+/* ---------- pagination bergaya pixel ---------- */
+nav[role="navigation"]:has(.pagination) {
+  display: flex;
+  justify-content: center;
+}
+
+.pagination {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination li > * {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  box-shadow: 0 3px 0 var(--brown);
+  font-family: var(--font-title);
+  font-size: 9px;
+  color: var(--brown);
+}
+
+.pagination li > a:hover {
+  background: var(--pink-pale);
+  color: var(--pink-deep);
+}
+
+.pagination .active > span {
+  background: var(--pink-deep);
+  color: var(--white);
+}
+
+.pagination .disabled > span {
+  opacity: 0.45;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
