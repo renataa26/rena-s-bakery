@@ -23,19 +23,35 @@
                 </div>
             </div>
 
-            <div class="hero__art" aria-label="Ilustrasi pixel toko Rena’s Bakery dengan bunga sakura" role="img">
+            <div class="hero__art" aria-label="Ilustrasi pixel toko Rena’s Bakery, pohon sakura, dan pengunjung yang keluar masuk" role="img">
                 <canvas id="sakura-canvas" aria-hidden="true"></canvas>
                 <span class="scene__petal scene__petal--one">✿</span>
                 <span class="scene__petal scene__petal--two">✿</span>
+                <div class="sakura-tree sakura-tree--left" aria-hidden="true"><i></i></div>
+                <div class="sakura-tree sakura-tree--right" aria-hidden="true"><i></i></div>
                 <div class="shop">
                     <div class="shop__roof"></div>
                     <div class="shop__body">
                         <div class="shop__sign">RENA’S BAKERY</div>
                         <div class="shop__window"><span>🍰</span><span>🥐</span></div>
-                        <div class="shop__door"><span class="shop__open">OPEN</span><span>🚪</span></div>
+                        <div class="shop__door"><span class="shop__open">OPEN</span><span class="shop__handle"></span></div>
                     </div>
                     <div class="shop__ground"></div>
                 </div>
+                <svg class="shop-visitor" viewBox="0 0 24 36" aria-hidden="true" shape-rendering="crispEdges">
+                    <rect x="8" y="1" width="8" height="3" fill="#563d35" />
+                    <rect x="5" y="4" width="14" height="8" fill="#563d35" />
+                    <rect x="7" y="5" width="10" height="6" fill="#f4c5a7" />
+                    <rect x="8" y="7" width="2" height="2" fill="#563d35" />
+                    <rect x="14" y="7" width="2" height="2" fill="#563d35" />
+                    <rect x="7" y="12" width="10" height="10" fill="#d96f91" />
+                    <rect x="4" y="13" width="3" height="8" fill="#f4c5a7" />
+                    <rect x="17" y="13" width="3" height="8" fill="#f4c5a7" />
+                    <rect x="8" y="22" width="3" height="10" fill="#6d5149" />
+                    <rect x="13" y="22" width="3" height="10" fill="#6d5149" />
+                    <rect x="6" y="32" width="6" height="3" fill="#563d35" />
+                    <rect x="12" y="32" width="6" height="3" fill="#563d35" />
+                </svg>
                 <span class="scene__caption">fresh from our oven · made with love</span>
             </div>
         </div>

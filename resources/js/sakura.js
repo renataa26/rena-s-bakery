@@ -48,7 +48,7 @@ function initSakura() {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     width = rect.width;
     height = rect.height;
     canvas.width = Math.floor(width * dpr);
@@ -60,8 +60,11 @@ function initSakura() {
 
   function makePetal(randomY) {
     const scale = 2 + Math.floor(Math.random() * 3);
+    const edgeWidth = Math.min(110, width * 0.22);
+    const fromLeft = Math.random() > 0.5;
     return {
-      x: Math.random() * width,
+      // Kelopak berjatuhan dari kedua sisi adegan, di sekitar pohon sakura.
+      x: fromLeft ? Math.random() * edgeWidth : width - edgeWidth + Math.random() * edgeWidth,
       y: randomY ? Math.random() * height : -20,
       scale,
       speed: 0.35 + Math.random() * 0.9,
@@ -75,7 +78,7 @@ function initSakura() {
 
   function seed() {
     petals.length = 0;
-    const count = Math.max(12, Math.min(46, Math.round((width * height) / 18000)));
+    const count = Math.max(18, Math.min(46, Math.round((width * height) / 10000)));
     for (let i = 0; i < count; i += 1) petals.push(makePetal(true));
   }
 
