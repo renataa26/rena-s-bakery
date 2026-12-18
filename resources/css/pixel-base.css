@@ -1,0 +1,157 @@
+/* ============================================================
+   Sakura Bakery - pixel art base: tokens, reset, typography
+   ============================================================ */
+
+:root {
+  --pink-soft: #f7c8d4;
+  --pink: #f2a7be;
+  --pink-deep: #e38ba4;
+  --pink-pale: #fde8ee;
+  --cream: #fff9f4;
+  --white: #ffffff;
+  --brown: #6b4226;
+  --brown-light: #a9714b;
+  --brown-soft: #d9b79b;
+  --green: #8fbf8f;
+  --green-deep: #5f8f5f;
+  --red: #d96464;
+  --yellow: #ffd966;
+
+  --edge: 4px;
+  --shadow: 6px 6px 0 rgba(107, 66, 38, 0.28);
+  --shadow-sm: 4px 4px 0 rgba(107, 66, 38, 0.25);
+
+  --font-title: "Press Start 2P", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  image-rendering: pixelated;
+}
+
+body {
+  margin: 0;
+  background-color: var(--pink-soft);
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.35) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.35) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.45;
+  min-height: 100vh;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2h4v4H2zM6 6h4v4H6zM10 10h4v4h-4zM14 14h4v4h-4z' fill='%236b4226'/%3E%3C/svg%3E") 2 2, auto;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-title);
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin: 0 0 16px;
+  color: var(--brown);
+  text-transform: uppercase;
+}
+
+h1 { font-size: clamp(18px, 3.4vw, 30px); }
+h2 { font-size: clamp(14px, 2.4vw, 20px); }
+h3 { font-size: clamp(12px, 1.8vw, 15px); }
+h4 { font-size: 12px; }
+
+p { margin: 0 0 12px; }
+
+a {
+  color: var(--brown);
+  text-decoration: none;
+  border-bottom: 2px dashed var(--pink-deep);
+}
+
+a:hover { color: var(--pink-deep); }
+
+img { max-width: 100%; display: block; }
+
+ul, ol { padding-left: 22px; margin: 0 0 12px; }
+
+hr {
+  border: 0;
+  border-top: 4px dashed var(--brown-soft);
+  margin: 24px 0;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--brown);
+}
+
+/* Focus visible untuk aksesibilitas */
+:focus-visible {
+  outline: 4px solid var(--green-deep);
+  outline-offset: 3px;
+}
+
+/* ---------- util ---------- */
+.container {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-center { text-align: center; }
+.mt-0 { margin-top: 0; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-0 { margin-bottom: 0; }
+
+.muted { color: var(--brown-light); }
+.small { font-size: 18px; }
+
+.pixel-font { font-family: var(--font-title); }
+
+/* ---------- pixel frame ---------- */
+.pixel-frame {
+  position: relative;
+  background: var(--cream);
+  border: var(--edge) solid var(--brown);
+  box-shadow: var(--shadow);
+}
+
+.pixel-frame--pink {
+  background: var(--pink-pale);
+  border-color: var(--pink-deep);
+  box-shadow: 6px 6px 0 rgba(227, 139, 164, 0.45);
+}
+
+.pixel-frame--flat {
+  box-shadow: none;
+}
+
+/* sudut "gerigi" pixel */
+.pixel-corner::before,
+.pixel-corner::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--pink-soft);
+  border: 2px solid var(--brown);
+}
+
+.pixel-corner::before { top: -6px; left: -6px; }
+.pixel-corner::after { bottom: -6px; right: -6px; }

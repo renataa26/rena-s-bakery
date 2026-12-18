@@ -1,0 +1,458 @@
+/* ============================================================
+   Sakura Bakery - halaman: auth, menu, keranjang, pesanan,
+   profil, pengaturan, lokasi, admin
+   ============================================================ */
+
+/* ---------- auth ---------- */
+.auth-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 48px 0 64px;
+}
+
+@media (max-width: 860px) {
+  .auth-wrap { grid-template-columns: 1fr; }
+}
+
+.auth-card {
+  max-width: 480px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 28px;
+  background: var(--cream);
+  border: 4px solid var(--brown);
+  box-shadow: var(--shadow);
+}
+
+.auth-card h1 { font-size: clamp(15px, 2.6vw, 20px); margin-bottom: 8px; }
+
+.auth-aside {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.auth-aside__art { font-size: 84px; animation: bob 2.5s steps(2) infinite; }
+
+.auth-aside p { max-width: 36ch; color: var(--brown-light); }
+
+.auth-switch {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 3px dashed var(--brown-soft);
+  font-size: 19px;
+  text-align: center;
+}
+
+/* ---------- page header ---------- */
+.page-head {
+  background: var(--pink-pale);
+  border-bottom: 4px solid var(--brown);
+  padding: 34px 0;
+}
+
+.page-head h1 { margin-bottom: 8px; }
+
+.page-head p { margin: 0; color: var(--brown-light); }
+
+.breadcrumb {
+  font-size: 17px;
+  margin-bottom: 10px;
+  color: var(--brown-light);
+}
+
+/* ---------- menu ---------- */
+.menu-toolbar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.search-form { display: flex; gap: 8px; flex: 1; min-width: 240px; max-width: 380px; }
+
+.search-form .input { font-size: 20px; padding: 8px 10px; }
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .product-detail { grid-template-columns: 1fr; }
+}
+
+.product-detail__art {
+  display: grid;
+  place-items: center;
+  font-size: 120px;
+  min-height: 260px;
+  background: repeating-conic-gradient(var(--pink-pale) 0% 25%, var(--pink-soft) 0% 50%) 50% / 24px 24px;
+  border: 4px solid var(--brown);
+  box-shadow: var(--shadow);
+}
+
+.price-tag {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 14px;
+  background: var(--yellow);
+  border: 3px solid var(--brown);
+  padding: 8px 12px;
+  box-shadow: 0 3px 0 var(--brown);
+}
+
+/* ---------- keranjang ---------- */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .cart-layout { grid-template-columns: 1fr; }
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 3px dashed var(--brown-soft);
+}
+
+.cart-row:last-child { border-bottom: 0; }
+
+.cart-row__art {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  background: var(--pink-pale);
+  border: 3px solid var(--brown);
+}
+
+.cart-row__name { font-family: var(--font-title); font-size: 10px; text-transform: uppercase; margin: 0 0 4px; }
+
+@media (max-width: 560px) {
+  .cart-row { grid-template-columns: 48px 1fr; }
+  .cart-row__art { width: 48px; height: 48px; font-size: 22px; }
+  .cart-row .qty { grid-column: 2; justify-self: start; }
+  .cart-row__actions { grid-column: 2; }
+}
+
+.summary-list { list-style: none; padding: 0; margin: 0 0 14px; }
+
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 20px;
+}
+
+.summary-list li.total {
+  border-top: 3px solid var(--brown);
+  margin-top: 8px;
+  padding-top: 12px;
+  font-family: var(--font-title);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-state__icon { font-size: 64px; margin-bottom: 12px; display: block; }
+
+/* ---------- pesanan ---------- */
+.order-card {
+  display: block;
+  padding: 16px 18px;
+  background: var(--cream);
+  border: 4px solid var(--brown);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+  border-bottom: 4px solid var(--brown);
+}
+
+.order-card:hover { background: var(--pink-pale); }
+
+.order-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.order-card__code { font-family: var(--font-title); font-size: 11px; }
+
+.order-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 18px;
+  color: var(--brown-light);
+}
+
+/* quest tracker ala game */
+.quest {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 22px 0 8px;
+  position: relative;
+}
+
+.quest__step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  font-size: 16px;
+}
+
+.quest__node {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  border: 3px solid var(--brown-soft);
+  font-size: 15px;
+}
+
+.quest__step.is-done .quest__node {
+  background: var(--green);
+  border-color: var(--green-deep);
+}
+
+.quest__step.is-current .quest__node {
+  background: var(--pink-deep);
+  border-color: var(--brown);
+  animation: pulse 1.2s steps(2) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.quest__label {
+  font-family: var(--font-title);
+  font-size: 8px;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--brown-light);
+}
+
+.quest__step.is-done .quest__label,
+.quest__step.is-current .quest__label { color: var(--brown); }
+
+@media (max-width: 640px) {
+  .quest__label { font-size: 7px; }
+  .quest__node { width: 28px; height: 28px; font-size: 12px; }
+}
+
+.detail-list { list-style: none; padding: 0; margin: 0; }
+
+.detail-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 2px dotted var(--brown-soft);
+  font-size: 19px;
+}
+
+.detail-list li:last-child { border-bottom: 0; }
+
+.detail-list .k { color: var(--brown-light); flex: none; }
+.detail-list .v { text-align: right; }
+
+/* ---------- profil ---------- */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .profile-layout { grid-template-columns: 1fr; }
+}
+
+.avatar-show {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  background: var(--pink-pale);
+  border: 4px solid var(--brown);
+  margin: 0 auto 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.avatar-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.avatar-picker label {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border: 3px solid var(--brown-soft);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.avatar-picker input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.avatar-picker label:has(input:checked) {
+  border-color: var(--pink-deep);
+  background: var(--pink-pale);
+  box-shadow: 0 0 0 3px var(--pink);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  background: var(--pink-pale);
+  border: 3px solid var(--brown);
+  padding: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.stat span { font-size: 16px; color: var(--brown-light); }
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-nav a {
+  display: block;
+  padding: 10px 14px;
+  border: 3px solid var(--brown-soft);
+  background: var(--cream);
+  font-family: var(--font-title);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.side-nav a:hover { border-color: var(--pink-deep); background: var(--pink-pale); }
+
+.side-nav a.is-active { background: var(--pink-deep); color: var(--white); border-color: var(--brown); }
+
+/* ---------- lokasi ---------- */
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.map-pixel {
+  height: 160px;
+  border: 4px solid var(--brown);
+  border-bottom: 0;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, #dff0d8 0 24px, #cfe8c4 24px 48px),
+    repeating-linear-gradient(90deg, #dff0d8 0 24px, #cfe8c4 24px 48px);
+}
+
+.map-pixel::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 42%;
+  height: 22px;
+  background: repeating-linear-gradient(90deg, #f4e3c1 0 14px, #e8d2a9 14px 28px);
+  border-block: 4px solid #c4a97f;
+}
+
+.map-pixel::after {
+  content: "📍";
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 34px;
+  animation: bob 1.8s steps(2) infinite;
+}
+
+/* ---------- admin ---------- */
+.admin-bar {
+  background: var(--brown);
+  color: var(--pink-pale);
+  padding: 10px 0;
+  font-family: var(--font-title);
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-bar a { color: var(--yellow); border: 0; }
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-stat {
+  background: var(--cream);
+  border: 4px solid var(--brown);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-stat strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.admin-stat span { color: var(--brown-light); font-size: 18px; }
+
+.inline-form { display: inline-flex; gap: 6px; align-items: center; }
+
+.inline-form .select { font-size: 18px; padding: 6px 8px; }
